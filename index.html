@@ -1,0 +1,518 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xoconostle | Planta medicinal</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #ffff85;
+    background-image: url("fondo-consola.jpg");
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: contain;
+    background-attachment: fixed;
+    color: #354638;
+    line-height: 1.7;
+}
+
+header {
+    background: linear-gradient(135deg, #244b35, #527b50);
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+header h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+header p {
+    font-size: 18px;
+    color: #e1eadb;
+}
+
+nav {
+    background: #e1eadb;
+    padding: 15px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav a {
+    color: #31543b;
+    text-decoration: none;
+    margin: 0 12px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #8b642f;
+}
+
+.hero {
+    max-width: 1050px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.hero img {
+    width: 100%;
+    height: 390px;
+    object-fit: contain;
+    background: #f5ead8;
+    border-radius: 18px;
+    box-shadow: 0 5px 18px #0002;
+}
+
+main {
+    max-width: 1050px;
+    margin: auto;
+    padding: 10px 20px 50px;
+}
+
+section {
+    background: rgba(255, 255, 255, 0.96);
+    padding: 30px;
+    margin: 25px 0;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px #0000000c;
+    scroll-margin-top: 80px;
+}
+
+h2 {
+    color: #376044;
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 27px;
+}
+
+h3 {
+    color: #527b50;
+    margin: 15px 0 8px;
+}
+
+p {
+    text-align: justify;
+    margin-bottom: 12px;
+}
+
+ul, ol {
+    padding-left: 25px;
+    margin: 10px 0;
+}
+
+li {
+    margin-bottom: 9px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: #edf3e9;
+    padding: 20px;
+    border-radius: 12px;
+    border-left: 5px solid #60875c;
+}
+
+.card h3 {
+    margin-top: 0;
+}
+
+.dose {
+    background: #e5eee0;
+    padding: 18px;
+    border-radius: 12px;
+    margin-top: 20px;
+    border-left: 5px solid #527b50;
+}
+
+.warning {
+    background: #fff4df;
+    border-left: 5px solid #c49342;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+.question-box {
+    background: #edf3e9;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #c8d9c1;
+}
+
+.question-box textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 15px;
+    border: 1px solid #b5c9ad;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 15px;
+    resize: vertical;
+    margin-top: 12px;
+    outline: none;
+}
+
+.question-box textarea:focus {
+    border-color: #527b50;
+    box-shadow: 0 0 5px #527b5080;
+}
+
+.question-box button {
+    background: #376044;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 12px;
+}
+
+.question-box button:hover {
+    background: #244b35;
+}
+
+#mensaje {
+    margin-top: 15px;
+    color: #31543b;
+    font-weight: bold;
+}
+
+footer {
+    background: #244b35;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+footer p {
+    text-align: center;
+    margin: 5px;
+}
+
+footer small {
+    color: #d8e5d4;
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 30px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px;
+    }
+
+    .hero img {
+        height: 260px;
+    }
+
+    section {
+        padding: 22px;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+
+    body {
+        background-position: center center;
+        background-size: contain;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌵 XOCONOSTLE</h1>
+    <p>Una planta del paisaje mexicano y sus propiedades medicinales</p>
+    <p><i>Opuntia joconostle</i></p>
+</header>
+
+<nav>
+    <a href="#introduccion">Introducción</a>
+    <a href="#caracteristicas">Características</a>
+    <a href="#usos">Usos medicinales</a>
+    <a href="#preparacion">Preparación</a>
+    <a href="#cuidados">Advertencias</a>
+</nav>
+
+<div class="hero">
+    <img
+        src="variedades-xoconostle.jpg"
+        alt="Variedades de xoconostle en diferentes colores y pulpas">
+</div>
+
+<main>
+
+<section id="introduccion">
+    <h2>Introducción</h2>
+    <p>
+        El xoconostle es un fruto de origen mexicano que crece en
+        diferentes especies de nopales, especialmente en regiones
+        áridas y semiáridas. Su nombre proviene del náhuatl y se
+        relaciona con su sabor ácido.
+    </p>
+    <p>
+        Esta planta forma parte de la biodiversidad de México y
+        tiene importancia alimenticia, cultural y tradicional.
+        Su fruto se utiliza en diferentes preparaciones de la
+        gastronomía mexicana y también se le atribuyen propiedades
+        medicinales dentro de la medicina tradicional.
+    </p>
+</section>
+
+<section id="caracteristicas">
+    <h2>Características principales</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>🌱 Nombre científico</h3>
+            <p><i>Opuntia joconostle</i>.</p>
+        </div>
+
+        <div class="card">
+            <h3>🌵 Familia</h3>
+            <p>Cactaceae, familia de los cactus.</p>
+        </div>
+
+        <div class="card">
+            <h3>🍈 Fruto</h3>
+            <p>Es de sabor ácido, con pulpa jugosa y numerosas semillas.</p>
+        </div>
+
+        <div class="card">
+            <h3>☀️ Hábitat</h3>
+            <p>Se desarrolla en zonas secas y semiáridas, principalmente en México.</p>
+        </div>
+
+        <div class="card">
+            <h3>🌿 Apariencia</h3>
+            <p>Su planta presenta tallos planos llamados cladodios, característicos de los nopales.</p>
+        </div>
+
+        <div class="card">
+            <h3>🍃 Nutrientes</h3>
+            <p>Su fruto contiene fibra, agua y diversos compuestos vegetales.</p>
+        </div>
+    </div>
+</section>
+
+<section id="usos">
+    <h2>Usos medicinales tradicionales</h2>
+
+    <p>
+        El xoconostle se ha utilizado tradicionalmente como parte
+        de la alimentación y como recurso de la medicina popular.
+        Se le atribuyen distintos beneficios, aunque no todos
+        cuentan con evidencia clínica suficiente.
+    </p>
+
+    <ul>
+        <li><b>Control de glucosa:</b> se estudia su posible contribución al control de los niveles de azúcar en sangre, debido a su contenido de fibra y otros compuestos vegetales.</li>
+
+        <li><b>Salud digestiva:</b> su contenido de fibra puede favorecer el funcionamiento intestinal y ayudar a mantener una digestión saludable.</li>
+
+        <li><b>Antioxidantes:</b> contiene compuestos fenólicos y otros componentes que pueden contribuir a proteger las células frente al daño oxidativo.</li>
+
+        <li><b>Alimentación saludable:</b> su consumo aporta fibra y puede formar parte de una dieta equilibrada.</li>
+    </ul>
+
+    <p>
+        Es importante recordar que el xoconostle no sustituye
+        medicamentos ni tratamientos indicados por profesionales
+        de la salud.
+    </p>
+</section>
+
+<section id="preparacion">
+    <h2>¿Cómo se prepara?</h2>
+
+    <p>
+        El fruto del xoconostle puede consumirse de diferentes
+        maneras. Antes de utilizarlo, debe lavarse correctamente,
+        retirar las espinas o gloquidios que pueda presentar,
+        pelarse y eliminar las semillas si así se desea.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>🍵 1. Infusión</h3>
+            <ol>
+                <li>Lavar cuidadosamente un xoconostle mediano.</li>
+                <li>Retirar la cáscara y las semillas.</li>
+                <li>Cortar la parte comestible en trozos pequeños.</li>
+                <li>Agregarla a 500 ml de agua caliente.</li>
+                <li>Dejar reposar entre 5 y 10 minutos.</li>
+                <li>Colar y dejar enfriar antes de consumir.</li>
+            </ol>
+        </div>
+
+        <div class="card">
+            <h3>🥗 2. Consumo alimenticio</h3>
+            <ol>
+                <li>Lavar un xoconostle mediano.</li>
+                <li>Retirar la cáscara y las semillas.</li>
+                <li>Cortar la pulpa en pequeños trozos.</li>
+                <li>Agregarla a salsas, ensaladas o guisos.</li>
+                <li>Consumir como parte de una comida equilibrada.</li>
+            </ol>
+        </div>
+
+        <div class="card">
+            <h3>🥤 3. Agua de xoconostle</h3>
+            <ol>
+                <li>Lavar un xoconostle mediano.</li>
+                <li>Retirar la cáscara y las semillas.</li>
+                <li>Licuar la parte comestible con 500 ml de agua potable.</li>
+                <li>Colar si se desea y servir.</li>
+            </ol>
+        </div>
+
+    </div>
+
+    <div class="dose">
+        <h3>📏 Cantidad orientativa de preparación</h3>
+
+        <p>
+            Para las recetas anteriores se puede utilizar un fruto
+            mediano, aproximadamente de 50 a 100 gramos, para
+            preparar dos porciones de bebida o incorporarlo
+            a una preparación alimenticia.
+        </p>
+
+        <p>
+            <b>Importante:</b> esta cantidad es únicamente una
+            referencia culinaria y no constituye una dosis
+            medicinal recomendada. Actualmente no existe una
+            dosis terapéutica diaria oficialmente establecida
+            para el consumo de <i>Opuntia joconostle</i>.
+        </p>
+    </div>
+</section>
+
+<section id="cuidados">
+    <h2>Cuidados y advertencias</h2>
+
+    <div class="warning">
+        <h3>⚠️ Recomendaciones importantes</h3>
+
+        <ul>
+            <li>Consumir el fruto en cantidades moderadas y como parte de una alimentación equilibrada.</li>
+
+            <li>Lavar correctamente antes de consumirlo y retirar cualquier espina o gloquidio.</li>
+
+            <li>Evitar su consumo si provoca molestias digestivas o reacciones alérgicas.</li>
+
+            <li>Las personas con diabetes deben vigilar sus niveles de glucosa y no modificar sus medicamentos por consumir xoconostle.</li>
+
+            <li>Las mujeres embarazadas o en periodo de lactancia deben consultar con un profesional de salud antes de utilizar preparaciones concentradas con fines medicinales.</li>
+
+            <li>No utilizarlo como sustituto de tratamientos médicos.</li>
+        </ul>
+    </div>
+
+    <h3>🌿 Importancia de su conservación</h3>
+
+    <p>
+        El xoconostle es un recurso vegetal importante para los
+        ecosistemas de zonas áridas. Su aprovechamiento responsable
+        ayuda a conservar la biodiversidad y las tradiciones
+        alimentarias mexicanas.
+    </p>
+</section>
+
+<section>
+    <h2>Conclusión</h2>
+
+    <p>
+        El xoconostle es una planta de gran valor para México,
+        debido a sus características nutricionales, sus usos
+        tradicionales y su importancia ecológica. Conocer sus
+        propiedades permite reconocer la riqueza de nuestra flora
+        y fomentar un aprovechamiento responsable de los recursos
+        naturales, siempre considerando que sus posibles beneficios
+        medicinales deben estudiarse científicamente.
+    </p>
+</section>
+
+<section id="pregunta">
+    <h2>💬 ¡Queremos conocer tu opinión!</h2>
+
+    <div class="question-box">
+        <h3>¿Conoces algún dato sobre esta planta?</h3>
+
+        <p>
+            Comparte con nosotros algún conocimiento, experiencia,
+            curiosidad o información que conozcas sobre el xoconostle.
+        </p>
+
+        <form id="formulario">
+            <textarea
+                id="respuesta"
+                placeholder="Escribe tu respuesta aquí..."
+                required></textarea>
+
+            <button type="submit">Enviar respuesta 🌿</button>
+        </form>
+
+        <div id="mensaje"></div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <p><b>Proyecto escolar: Plantas medicinales de México</b></p>
+    <p>Xoconostle – <i>Opuntia joconostle</i></p>
+    <small>
+        Conociendo y valorando la riqueza natural de México 🌵
+    </small>
+</footer>
+
+<script>
+document.getElementById("formulario").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const respuesta = document.getElementById("respuesta").value.trim();
+    const mensaje = document.getElementById("mensaje");
+
+    if (respuesta.length === 0) {
+        mensaje.textContent = "Por favor, escribe una respuesta.";
+        return;
+    }
+
+    mensaje.textContent = "¡Muchas gracias por compartir tu conocimiento sobre el xoconostle! 🌵💚";
+
+    document.getElementById("respuesta").value = "";
+});
+</script>
+
+</body>
+</html>
